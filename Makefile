@@ -16,10 +16,13 @@ update-spec:
 test: $(SPEC)
 	npm test
 
-bench:
+dist/commonmark.js: $(JSMODULES)
+	npm run build
+
+bench: dist/commonmark.js
 	node bench/bench.js ${BENCHINP}
 
-bench-detailed:
+bench-detailed: dist/commonmark.js
 	sudo renice -10 $$$$; \
 	for x in bench/samples/*.md; do echo $$x; node bench/bench.js $$x; done | \
 	awk -f bench/format_benchmarks.awk
