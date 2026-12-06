@@ -186,6 +186,26 @@ var cases = [
         input: "- a\n- b\r- c\r\n- d",
         expected:
             "<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n<li>d</li>\n</ul>\n"
+    },
+    {
+        name: "final CR line ending in fenced code block",
+        input: "```\r",
+        expected: "<pre><code></code></pre>\n"
+    },
+    {
+        name: "final CR line ending after fenced code content",
+        input: "```\r\rx\r\r",
+        expected: "<pre><code>\nx\n\n</code></pre>\n"
+    },
+    {
+        name: "final CR line ending in HTML block",
+        input: "<!--\ra\r",
+        expected: "<!--\na\n"
+    },
+    {
+        name: "final CR line ending in list item",
+        input: "- ```\r",
+        expected: "<ul>\n<li>\n<pre><code></code></pre>\n</li>\n</ul>\n"
     }
 ];
 
