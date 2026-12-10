@@ -761,3 +761,15 @@ definitions.
 <p><a href="/url" title="title">a</a></p>
 <p><a href="/url" title="title">b</a></p>
 ````````````````````````````````
+
+Only spaces, tabs and line endings are stripped from the ends of a link
+label; other Unicode whitespace is part of the label.
+
+```````````````````````````````` example
+[foo ]: /url1
+[　bar]: /url2
+
+[foo] [foo ] [bar] [　bar]
+.
+<p>[foo] <a href="/url1">foo </a> [bar] <a href="/url2">　bar</a></p>
+````````````````````````````````
