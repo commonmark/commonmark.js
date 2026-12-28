@@ -312,6 +312,43 @@ var parse_and_render = function(z) {
 for (var j = 0; j < cases.length; j++) {
     pathologicalTest(cases[j], results, parse_and_render);
 }
+
+var smartCases = [];
+for (x = 1000; x <= 10000; x *= 10) {
+    smartCases.push({
+        name: x + " apostrophes after a quoted word",
+        input: "'a' " + repeat("b'c ", x) + "\n",
+        expected: "<p>‘a’ " + repeat("b’c ", x - 1) + "b’c</p>\n"
+    });
+}
+for (x = 1000; x <= 10000; x *= 10) {
+    smartCases.push({
+        name: "single quotes nested " + x + " deep with double quotes",
+        input: repeat("'x ", x) + repeat("'\"x", x) + "\n",
+        expected:
+            "<p>’x ’x " +
+            repeat("‘x ", x - 2) +
+            "‘“x" +
+            repeat("’“x", x - 1) +
+            "</p>\n"
+    });
+}
+for (x = 1000; x <= 10000; x *= 10) {
+    smartCases.push({
+        name: "double quotes nested " + x + " deep with emph",
+        input: repeat('"x ', x) + repeat('"_x', x) + "\n",
+        expected:
+            "<p>" + repeat("“x ", x) + "“_x" + repeat("”_x", x - 1) + "</p>\n"
+    });
+}
+
+var parse_and_render_smart = function(z) {
+    return writer.render(readerSmart.parse(z));
+};
+
+for (j = 0; j < smartCases.length; j++) {
+    pathologicalTest(smartCases[j], results, parse_and_render_smart);
+}
 cursor.write("\n");
 
 // safe mode
