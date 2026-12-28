@@ -48,6 +48,30 @@ Here is some quoted '`code`' and a "[quoted link](url)".
 <p>Here is some quoted ‘<code>code</code>’ and a “<a href="url">quoted link</a>”.</p>
 ````````````````````````````````
 
+A quote following a `]` or `)` character cannot
+be an open quote:
+
+```````````````````````````````` example
+[a]'s b'
+.
+<p>[a]’s b’</p>
+````````````````````````````````
+
+```````````````````````````````` example
+[John](/url)'s book isn't here. Ann (the editor)'s is.
+.
+<p><a href="/url">John</a>’s book isn’t here. Ann (the editor)’s is.</p>
+````````````````````````````````
+
+But a quote following a `[` or `(` character can be one,
+even when another quote follows it:
+
+```````````````````````````````` example
+He left ("'Goodbye,' he said").
+.
+<p>He left (“‘Goodbye,’ he said”).</p>
+````````````````````````````````
+
 Here the first `'` is treated as an apostrophe, not
 an open quote, because the final single quote is matched
 by the single quote before `jolly`:
