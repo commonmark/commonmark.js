@@ -379,6 +379,22 @@ for (var k = 0; k < safeCases.length; k++) {
 }
 cursor.write("\n");
 
+// Reusing an XmlRenderer should give the same output as a fresh one.
+var xmlWriter = new commonmark.XmlRenderer();
+xmlWriter.render(reader.parse("a\n"));
+pathologicalTest(
+    {
+        name: "XmlRenderer reuse",
+        input: "b\n",
+        expected: new commonmark.XmlRenderer().render(reader.parse("b\n"))
+    },
+    results,
+    function(z) {
+        return xmlWriter.render(reader.parse(z));
+    }
+);
+cursor.write("\n");
+
 cursor.write(
     results.passed.toString() +
         " tests passed, " +
