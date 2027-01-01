@@ -761,3 +761,28 @@ definitions.
 <p><a href="/url" title="title">a</a></p>
 <p><a href="/url" title="title">b</a></p>
 ````````````````````````````````
+
+A list item can begin with at most one blank line, also when the
+second one has spaces or tabs.
+
+```````````````````````````````` example
+-
+  
+  foo
+.
+<ul>
+<li></li>
+</ul>
+<p>foo</p>
+````````````````````````````````
+
+```````````````````````````````` example
+1.
+→
+   foo
+.
+<ol>
+<li></li>
+</ol>
+<p>foo</p>
+````````````````````````````````
